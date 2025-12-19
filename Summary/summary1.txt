@@ -1,0 +1,204 @@
+1️⃣ What is a Database?
+
+📌 Database هي مكان كنخزّنو فيه المعلومات بشكل منظّم باش نقدروا:
+
+نضيفو data
+
+نعدلوها
+
+نبحثو فيها
+
+📦 مثال:
+
+Students
+
+Courses
+
+Orders
+
+Products
+
+كل واحد منهم كيتخزن فـ Table.
+
+2️⃣ Entity – Attribute – Relationship
+🔹 Entity
+
+شي حاجة حقيقية كنخزنوها فـ database.
+
+أمثلة:
+
+Student
+
+Course
+
+Product
+
+🔹 Attribute
+
+المعلومات ديال entity.
+
+مثال (Student):
+
+student_id
+
+name
+
+email
+
+🔹 Relationship
+
+العلاقة بين جوج entities.
+
+مثال:
+
+Student enrolls in Course
+
+3️⃣ Cardinalities
+
+كتبيّن شحال من واحد مرتبط بواحد.
+
+1–1 : واحد مع واحد
+
+1–N : واحد مع بزاف
+
+N–N : بزاف مع بزاف
+
+📌 أمثلة:
+
+Student — Card : 1–1
+
+Customer — Order : 1–N
+
+Student — Course : N–N
+
+4️⃣ MCD (Conceptual Data Model)
+
+📌 MCD هو التصميم المفاهيمي ديال database.
+
+✔️ كنستعملو فيه:
+
+Entities
+
+Attributes
+
+Relationships
+
+Cardinalities
+
+❌ ما كنستعملوش فيه:
+
+SQL
+
+Data types (INT, VARCHAR)
+
+Foreign keys
+
+🎯 الهدف: نفهمو الفكرة والمنطق فقط.
+
+5️⃣ MLD (Logical Data Model)
+
+📌 MLD هو تحويل MCD إلى Tables منطقياً.
+
+✔️ كنحددو فيه:
+
+Tables
+
+Primary Keys (PK)
+
+Foreign Keys (FK)
+
+📌 قواعد مهمة:
+
+🔑 Primary Key (PK)
+
+كتعرّف كل row بوحدو
+
+ما كتعاودش
+
+🔗 Foreign Key (FK)
+
+كتربط table ب table آخر
+
+6️⃣ Handling Relationships in MLD
+🔹 1–N
+
+FK كتمشي فالجهة ديال N.
+
+مثال:
+
+Customer (1) — Order (N) ➡️ customer_id FK فـ order
+
+🔹 N–N (مهم بزاف)
+
+❗ أي علاقة N–N خاصها Table وسطانية.
+
+مثال:
+
+Student — Course
+
+✔️ Table وسطانية:
+
+student_course
+- student_id PK, FK
+- course_id PK, FK
+
+📌 PK مركّب (student_id + course_id)
+
+🔹 1–1
+
+كاين جوج حلول، واحد منهم:
+
+نحط FK مع UNIQUE
+
+مثال:
+
+card
+- card_id PK
+- student_id FK UNIQUE
+
+7️⃣ From MLD to SQL
+
+📌 منين كنكونو واجدين tables منطقياً، كنكتبو SQL.
+
+مثال:
+
+CREATE TABLE student (
+student_id INT PRIMARY KEY,
+full_name VARCHAR(100),
+email VARCHAR(100)
+);
+
+8️⃣ JOIN (ربط tables فـ SQL)
+
+📌 JOIN كنستعملوه باش نجيب data من بزاف tables.
+
+مثال:
+
+SELECT s.full_name, c.name
+FROM student s
+JOIN student_course sc ON s.student_id = sc.student_id
+JOIN course c ON c.course_id = sc.course_id;
+
+✅ الخلاصة النهائية
+
+Database = Tables
+
+Table = Entity
+
+Column = Attribute
+
+PK = يميّز row
+
+FK = يربط tables
+
+N–N = Table وسطانية
+
+MCD = فكرة ومنطق
+
+MLD = Tables + Keys
+
+SQL = التنفيذ
+
+📌 هاد المراحل خاصهم يتدوزو بهاد الترتيب:
+
+MCD → MLD → SQL
