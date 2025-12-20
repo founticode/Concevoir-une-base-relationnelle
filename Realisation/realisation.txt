@@ -1,0 +1,78 @@
+1 - MCD
+
+[USER]
+user_id
+full_name
+email
+password
+
+
+1
+|
+|
+N
+[POST]
+post_id
+title
+content
+created_at
+
+
+N
+|
+|
+1
+[CATEGORY]
+category_id
+name
+
+
+[POST]
+1
+|
+|
+N
+[COMMENT]
+comment_id
+content
+created_at
+
+
+[USER]
+1
+|
+|
+N
+[COMMENT]
+
+2 - MLD
+
+USER (
+user_id PK,
+full_name,
+email UNIQUE,
+password
+)
+
+CATEGORY (
+category_id PK,
+name UNIQUE
+)
+
+POST (
+post_id PK,
+title,
+content,
+created_at,
+user_id FK → USER(user_id),
+category_id FK → CATEGORY(category_id)
+)
+
+COMMENT (
+comment_id PK,
+content,
+created_at,
+user_id FK → USER(user_id),
+post_id FK → POST(post_id)
+)
+
